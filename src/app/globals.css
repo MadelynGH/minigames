@@ -1,0 +1,8 @@
+body {
+    text-align: center;
+    font-size: 1.2em;
+}
+
+input[disabled] {
+    color: black;
+}
