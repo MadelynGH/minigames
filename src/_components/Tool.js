@@ -6,7 +6,7 @@ const geistMono = Geist_Mono({
     weight: ["400"]
 });
 
-function chooseSequence(length) {
+function generateSequence(length) {
     let sequence = [];
     
     for (let i = 0; i < length; i++) {
@@ -34,8 +34,6 @@ function evalGuess(guess, answer) {
         }
     }
 
-    console.log(guess, answer);
-
     return evaluation;
 }
 
@@ -43,62 +41,139 @@ export default function Tool() {
     const SEQUENCE_LENGTH = 4;
     const NUM_GUESSES = 6;
     const [sequence, updateSequence] = useState([]);
-    useEffect(() => updateSequence(chooseSequence(SEQUENCE_LENGTH)), []);
-    const guesses = new Array(NUM_GUESSES).fill([]);
-    const refArray = guesses.map(() => new Array(SEQUENCE_LENGTH).fill(null).map(() => useRef(null)));
-    let currentLetter = 0;
+    useEffect(() => updateSequence(generateSequence(SEQUENCE_LENGTH)), []);
+    const guesses = useRef(new Array(SEQUENCE_LENGTH).fill(null));
+    const refArray = new Array(NUM_GUESSES).fill(null).map(() => new Array(SEQUENCE_LENGTH).fill(null).map(() => useRef(null)));
+    const currentLetter = useRef(0);
+    const [status, updateStatus] = useState(null);
+
+    useEffect(() => {
+        if (refArray[0][0].current) {
+            refArray[0][0].current.focus();
+        }
+    }, [refArray]);
 
     return (
         <>
             <p>
                 <b>Green</b> means that letter exists in that exact spot in the answer combination. <br />
-                <b>Yellow</b> means that letter exists somewhere in the answer combination, but not in that exact spot.* <br />
+                <b>Blue</b> means that letter exists somewhere in the answer combination, but not in that exact spot.* <br />
                 <b>Red</b> means that letter doesn't exist in the answer combination at all. <br />
-                <sub>*No matter how many instances of that number exist in the answer combination, all guess instances of that number will be either yellow or green.</sub>
+                <sub>*No matter how many instances of that number exist in the answer combination, all guess instances of that number will be either blue or green.</sub>
             </p>
 
-            {guesses.map((guess, guessID) =>
-            <div key={guessID}>
-                {sequence.map((i, n) =>
-                    <input className={geistMono.className} type="number" style={{
-                        fontSize: "3em",
-                        width: "3em",
-                        textAlign: "center",
-                        margin: "20px"
-                    }} key={n} id={guessID.toString().concat(n)} onChange={e => {
-                        guesses[guessID][n] = Number(e.target.value);
-                        if (e.target.value.length == 1) {
-                            if (n == SEQUENCE_LENGTH - 1) {
-                                let evaluation = evalGuess(guesses[guessID], sequence);
-                                for (let iter in evaluation) {
-                                    refArray[guessID][iter].current.style.backgroundColor = evaluation[iter] == 2 ? "green" : (evaluation[iter] == 1 ? "yellow" : "red");
-                                    refArray[guessID][iter].current.disabled = true;
+            {status != null ?
+                <div style={{
+                    backgroundColor: "#00000080",
+                    position: "fixed",
+                    top: 0,
+                    left: 0,
+                    width: "100vw",
+                    height: "100vh",
+                }}>
+                    <div style={{
+                        backgroundColor: "white",
+                        // position: "fixed",
+                        marginLeft: "auto",
+                        marginRight: "auto",
+                        marginTop: "40vh",
+                        width: "fit-content",
+                        borderRadius: "20px",
+                        padding: "20px",
+                        boxShadow: "0px 0px 15px 10px #ffffff20"
+                    }}>
+                        {status ?
+                            <>
+                                <h3>Success!</h3>
+                                <p>You guessed it in <b>{status}</b> tries.</p>
+                            </>
+                        :
+                            <>
+                                <h3>Oops.</h3>
+                                <p>You ran out of guesses!</p>
+                                <p>The combination was <b>{sequence}</b>.</p>
+                            </>
+                        }
+                        <button onClick={() => {
+                            currentLetter.current = currentLetter + 1;
+                            guesses.current = new Array(SEQUENCE_LENGTH).fill(null);
+                            for (let i of refArray) {
+                                for (let ii of i) {
+                                    ii.current.disabled = false;
+                                    ii.current.value = "";
+                                    ii.current.style.backgroundColor = "transparent";
+                                    ii.current.style.border = "1px solid black";
+                                    ii.current.style.boxShadow = "none";
                                 }
-                                if (guessID < NUM_GUESSES - 1) {
-                                    currentLetter = 0;
-                                    refArray[guessID + 1][0].current.focus();
+                            }
+                            refArray[0][0].current.focus();
+                            updateSequence(generateSequence(SEQUENCE_LENGTH));
+                            window.scrollTo(0, 0);
+                            updateStatus(null);
+                        }}>Play Again</button>
+                    </div>
+                </div>
+            : null}
+
+            {new Array(NUM_GUESSES).fill(null).map((blank, guessID) =>
+                <div key={guessID}>
+                    {sequence.map((i, n) =>
+                        <input className={geistMono.className} type="number" style={{
+                            fontSize: "3em",
+                            width: "3em",
+                            textAlign: "center",
+                            margin: "20px",
+                            border: "1px solid black",
+                            borderRadius: "20px"
+                        }} key={n} id={guessID.toString().concat(n)} onChange={e => {
+                            let tempGuesses = guesses.current.slice();
+                            tempGuesses[n] = Number(e.target.value);
+                            guesses.current = tempGuesses;
+
+                            if (e.target.value.length == 1) {
+                                if (n == SEQUENCE_LENGTH - 1) {
+                                    let evaluation = evalGuess(guesses.current, sequence);
+                                    for (let iter in evaluation) {
+                                        let input = refArray[guessID][iter].current;
+                                        let color = evaluation[iter] == 2 ? "#289566" : (evaluation[iter] == 1 ? "#4C7DCD" : "#BC6767")
+                                        input.style.backgroundColor = color;
+                                        input.disabled = true;
+                                        input.style.boxShadow = "0px 0px 20px 20px " + color + "20";
+                                        input.style.border = "none";
+                                    }
+                                    
+                                    if (guessID < NUM_GUESSES - 1) {
+                                        currentLetter.current = 0;
+                                        refArray[guessID + 1][0].current.focus();
+                                    } else {
+                                        refArray[guessID][n].current.blur();
+                                    }
+
+                                    if (JSON.stringify(evaluation) == JSON.stringify(new Array(SEQUENCE_LENGTH).fill(2))) {
+                                        updateStatus(guessID + 1);
+                                    } else if (guessID == NUM_GUESSES - 1) {
+                                        updateStatus(false);
+                                    }
                                 } else {
-                                    refArray[guessID][n].current.blur();
+                                    currentLetter.current = currentLetter + 1;
+                                    refArray[guessID][n + 1].current.focus();
                                 }
-                            } else {
-                                currentLetter ++;
-                                refArray[guessID][n + 1].current.focus();
                             }
-                        }
-                    }} onKeyDown={e => {
-                        if (e.key == "Backspace") {
-                            if (n > 0) {
-                                currentLetter --;
-                                refArray[guessID][n - 1].current.focus();
+                        }} onKeyDown={e => {
+                            if (e.key == "Backspace") {
+                                if (n > 0) {
+                                    currentLetter.current = currentLetter - 1;
+                                    refArray[guessID][n - 1].current.focus();
+                                }
                             }
-                        }
-                    }} ref={refArray[guessID][n]} onBlur={() => {
-                        if (n == currentLetter) {
-                            refArray[guessID][n].current.focus();
-                        }
-                    }} />
-                )}
-            </div>)}
+                        }} ref={refArray[guessID][n]} onBlur={() => {
+                            if (n == currentLetter.current) {
+                                refArray[guessID][n].current.focus();
+                            }
+                        }} />
+                    )}
+                </div>
+            )}
         </>
     );
 }
