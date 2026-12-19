@@ -2,7 +2,7 @@ import { Montserrat } from "next/font/google";
 import "./globals.css";
 
 export const metadata = {
-  title: "Number Sequence Guesser"
+  title: "Minigames"
 };
 
 const montserrat = Montserrat({
@@ -13,6 +13,7 @@ export default function RootLayout({ children }) {
   return (
     <html>
       <body className={montserrat.className}>
+        <h1>Minigames</h1>
         {children}
       </body>
     </html>

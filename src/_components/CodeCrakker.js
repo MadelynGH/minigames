@@ -1,19 +1,20 @@
 "use client"
 import { useState, useEffect, useRef } from "react";
-import { Geist_Mono } from "next/font/google";
+import { Geist_Mono, Montserrat } from "next/font/google";
 
 const geistMono = Geist_Mono({
     weight: ["400"]
 });
+
+const montserrat = Montserrat({
+    weight: ["500"]
+})
 
 function generateSequence(length) {
     let sequence = [];
     
     for (let i = 0; i < length; i++) {
         let num = Math.floor(10*Math.random());
-        // while (sequence.includes(num)) {
-        //     num = Math.floor(10*Math.random());
-        // }
 
         sequence.push(num);
     }
@@ -37,7 +38,7 @@ function evalGuess(guess, answer) {
     return evaluation;
 }
 
-export default function Tool() {
+export default function CodeCrakker() {
     const SEQUENCE_LENGTH = 4;
     const NUM_GUESSES = 6;
     const [sequence, updateSequence] = useState([]);
@@ -73,14 +74,15 @@ export default function Tool() {
                 }}>
                     <div style={{
                         backgroundColor: "white",
-                        // position: "fixed",
                         marginLeft: "auto",
                         marginRight: "auto",
                         marginTop: "40vh",
                         width: "fit-content",
                         borderRadius: "20px",
                         padding: "20px",
-                        boxShadow: "0px 0px 15px 10px #ffffff20"
+                        boxShadow: "0px 0px 15px 10px #ffffff20",
+                        animationName: "growIn",
+                        animationDuration: "1s"
                     }}>
                         {status ?
                             <>
@@ -95,7 +97,6 @@ export default function Tool() {
                             </>
                         }
                         <button onClick={() => {
-                            currentLetter.current = currentLetter + 1;
                             guesses.current = new Array(SEQUENCE_LENGTH).fill(null);
                             for (let i of refArray) {
                                 for (let ii of i) {
@@ -106,11 +107,13 @@ export default function Tool() {
                                     ii.current.style.boxShadow = "none";
                                 }
                             }
+                            currentLetter.current = currentLetter.current + 1;
                             refArray[0][0].current.focus();
+                            currentLetter.current = 0;
                             updateSequence(generateSequence(SEQUENCE_LENGTH));
                             window.scrollTo(0, 0);
                             updateStatus(null);
-                        }}>Play Again</button>
+                        }} className={montserrat.className}>Play Again</button>
                     </div>
                 </div>
             : null}
@@ -118,7 +121,7 @@ export default function Tool() {
             {new Array(NUM_GUESSES).fill(null).map((blank, guessID) =>
                 <div key={guessID}>
                     {sequence.map((i, n) =>
-                        <input className={geistMono.className} type="number" style={{
+                        <input className={geistMono.className} type="text" style={{
                             fontSize: "3em",
                             width: "3em",
                             textAlign: "center",
@@ -155,14 +158,14 @@ export default function Tool() {
                                         updateStatus(false);
                                     }
                                 } else {
-                                    currentLetter.current = currentLetter + 1;
+                                    currentLetter.current ++;
                                     refArray[guessID][n + 1].current.focus();
                                 }
                             }
                         }} onKeyDown={e => {
                             if (e.key == "Backspace") {
                                 if (n > 0) {
-                                    currentLetter.current = currentLetter - 1;
+                                    currentLetter.current --;
                                     refArray[guessID][n - 1].current.focus();
                                 }
                             }

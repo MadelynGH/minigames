@@ -1,10 +1,13 @@
-import Tool from "../_components/Tool.js";
+import Link from "next/link";
 
 export default function Page() {
     return (
         <>
-            <h1>Number Sequence Guesser</h1>
-            <Tool />
+            <h2>Home</h2>
+            <Link href="/code-crakker" className="link-button" style={{
+                marginLeft: "auto",
+                marginRight: "auto"
+            }}>Code Crakker</Link>
         </>
     );
 }
