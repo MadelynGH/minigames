@@ -171,7 +171,7 @@ export default function CodeCrakker() {
                             }
                         }} ref={refArray[guessID][n]} onBlur={() => {
                             if (n == currentLetter.current) {
-                                refArray[guessID][n].current.focus();
+                                refArray[guessID][n].current != null ? refArray[guessID][n].current.focus() : null;
                             }
                         }} />
                     )}
