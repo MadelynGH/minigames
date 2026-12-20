@@ -69,7 +69,7 @@ export default function MemoryMania() {
                         updateTurnState(2);
                     }
                 }
-            }}>
+            }} className="pointerHover">
                 <h3 style={{
                     fontSize: "3em",
                     margin: 0,

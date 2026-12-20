@@ -42,3 +42,7 @@ button:hover, .link-button:hover {
     box-shadow: none;
     cursor: pointer;
 }
+
+.pointerHover:hover {
+    cursor: pointer;
+}
