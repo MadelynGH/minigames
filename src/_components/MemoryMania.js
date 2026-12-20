@@ -67,24 +67,8 @@ export default function MemoryMania() {
                     } else if (turnState == 1) {
                         updateWorkingCard([workingCard[0], [value, index]]);
                         updateTurnState(2);
-                        // if (workingCard[0][0] != value) {
-                        //     updateTurnState(2);
-                        // } else {
-                        //     updateWorkingCard(null);
-                        //     tempFlipped[index] = 2;
-                        //     tempFlipped[workingCard[0][1]] = 2;
-                        //     updateTurnState(0);
-                        // }
                     }
                 }
-
-                // if (turnState == 2) {
-                //     tempFlipped[index] = 0;
-                //     tempFlipped[workingCard[1]] = 0;
-                //     updateFlipped(tempFlipped);
-                //     updateWorkingCard(null);
-                //     updateTurnState(0);
-                // }
             }}>
                 <h3 style={{
                     fontSize: "3em",
