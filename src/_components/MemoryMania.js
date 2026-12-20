@@ -1,5 +1,5 @@
 "use client"
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Montserrat } from "next/font/google";
 
 const montserrat = Montserrat({
@@ -30,12 +30,13 @@ function makePairs(array) {
 }
 
 export default function MemoryMania() {
-    const GRID_WIDTH = 5;
     const baseItems = [1, 2, 3, 4, 5];
     const [items, updateItems] = useState(null);
     const [flipped, updateFlipped] = useState(null);
     const [turnState, updateTurnState] = useState(0);
+    const [gameState, updateGameState] = useState(0);
     const [workingCard, updateWorkingCard] = useState(null);
+    const numTurns = useRef(0);
 
     useEffect(() => {
         let tempItems = shuffleArray(makePairs(baseItems));
@@ -69,7 +70,7 @@ export default function MemoryMania() {
                         updateTurnState(2);
                     }
                 }
-            }} className="pointerHover">
+            }} className="standardHover">
                 <h3 style={{
                     fontSize: "3em",
                     margin: 0,
@@ -81,11 +82,14 @@ export default function MemoryMania() {
 
     return (
         (items && flipped) ?
+        (gameState == 0 ?
         <>
             <button style={{
                 opacity: turnState == 2 ? "100%" : 0
             }} onClick={() => {
                 if (turnState == 2) {
+                    numTurns.current ++;
+
                     let tempFlipped = flipped.slice();
                     if (workingCard[0][0] == workingCard[1][0]) {
                         tempFlipped[workingCard[0][1]] = 2;
@@ -95,7 +99,11 @@ export default function MemoryMania() {
                         tempFlipped[workingCard[1][1]] = 0;
                     }
                     updateFlipped(tempFlipped);
+                    
                     updateTurnState(0);
+                    if (!(tempFlipped.includes(0))) {
+                        updateGameState(1);
+                    }
                 }
             }} className={montserrat.className}>✔ Done</button>
             <div style={{
@@ -109,6 +117,18 @@ export default function MemoryMania() {
                 {items.map((i, n) => <Card value={i} key={n} index={n} />)}
             </div>
         </>
-        : null
+        :
+        <>
+            <p>You did it in <b>{numTurns.current}</b> turns!</p>
+            <button className={montserrat.className} onClick={() => {
+                let tempItems = shuffleArray(makePairs(baseItems));
+                updateItems(tempItems);
+                updateFlipped(new Array(tempItems.length).fill(false));
+                updateWorkingCard(null);
+                numTurns.current = 0;
+                updateGameState(0);
+            }}>Play Again</button>
+        </>
+     ) : null
     );
 }
