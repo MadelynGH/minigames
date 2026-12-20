@@ -34,6 +34,8 @@ button, .link-button {
     width: fit-content;
     margin-left: auto;
     margin-right: auto;
+    margin-top: 15px;
+    margin-bottom: 15px;
 }
 
 button:hover, .link-button:hover {
