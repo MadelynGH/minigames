@@ -57,9 +57,9 @@ export default function CodeCrakker() {
     return (
         <>
             <p>
-                <b>Green</b> means that letter exists in that exact spot in the answer combination. <br />
-                <b>Blue</b> means that letter exists somewhere in the answer combination, but not in that exact spot.* <br />
-                <b>Red</b> means that letter doesn't exist in the answer combination at all. <br />
+                <b>Green</b> means that number exists in that exact spot in the answer combination. <br />
+                <b>Blue</b> means that number exists at least once in the answer combination, but not in that exact spot.* <br />
+                <b>Red</b> means that number doesn't exist in the answer combination at all. <br />
                 <sub>*No matter how many instances of that number exist in the answer combination, all guess instances of that number will be either blue or green.</sub>
             </p>
 
