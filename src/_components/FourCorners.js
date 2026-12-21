@@ -40,7 +40,7 @@ export default function FourCorners() {
 
     useEffect(() => {
         if (stage == 1) {
-            numRuns.current = Math.round(Math.random()*15);
+            numRuns.current = Math.ceil((Math.random()*15)+0.0001);
             
             updateDangerSquare(numRuns.current % 4);
             runDangerSquare(0, numRuns.current, currentDangerRun.current, numRuns.current % 4);
