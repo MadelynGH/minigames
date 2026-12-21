@@ -49,3 +49,7 @@ Each round, choose a corner to dwell in. It will then pick an elimination corner
 1. Choose a corner by clicking on it. Once you've chosen the corner you want to dwell in, click "Ready." (Note: The corner you have chosen will have a smiley face in it.)
 2. The computer will then turn one corner red at a time while it's "picking" the elimination corner. It will move from corner to corner for some amount of time. When it's done, it will do this for a couple seconds until the next round (or until the "Game Over" screen): The red will stay in the chosen corner and that corner will pulse (an animation where it grows and shrinks).
 3. If the red corner (the elimination corner) is the same corner you are in, the game is over. If not, you continue to the next round (start at step 1).
+<br><br>
+<hr>
+<br><br>
+<img width="1470" height="836" alt="image" src="https://github.com/user-attachments/assets/48774fb9-5f8a-410f-9955-97f69cd01423" />
