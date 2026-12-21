@@ -8,6 +8,7 @@ export default function Page() {
             <Link href="/memory-mania" className="link-button">Memory Mania</Link>
             <Link href="/guess-da-number" className="link-button">Guess Da Number</Link>
             <Link href="/color-sequences" className="link-button">Color Sequences</Link>
+            <Link href="/four-corners" className="link-button">Four Corners</Link>
         </>
     );
 }
