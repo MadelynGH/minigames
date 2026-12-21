@@ -104,8 +104,8 @@ export default function FourCorners() {
             }}>Play Again</button> : null}
 
             <div style={{
-                width: "60vh",
-                height: "60vh",
+                width: "55vh",
+                height: "55vh",
                 display: "flex",
                 flexFlow: "row wrap",
                 marginLeft: "auto",
